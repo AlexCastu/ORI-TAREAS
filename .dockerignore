@@ -1,0 +1,15 @@
+.git
+.github
+.claude
+.codex
+
+node_modules
+dist
+build
+coverage
+
+.env
+.env.*
+!.env.example
+
+*.log

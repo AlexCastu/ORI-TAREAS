@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+</style>
+</helmet>
+
+<!-- ===== TÍTULO ===== -->
+<div style="position:absolute;left:80px;top:34px;width:760px">
+  <div style="font-family:'Geist',system-ui;font-weight:700;font-size:26px;letter-spacing:-0.01em;color:#16161a">Sistema de tareas · exploración móvil</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(20,20,22,.55);margin-top:6px">negro + acento lima · sans+mono · denso · iOS 390px</div>
+</div>
+
+<!-- ===== LEYENDA / SISTEMA (post-it) ===== -->
+<div style="position:absolute;left:1420px;top:150px;width:250px;background:#0e0e10;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px;font-family:'Geist',system-ui;box-shadow:0 12px 40px rgba(0,0,0,.18)">
+  <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px">Sistema</div>
+  <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:#e7e7ea">
+    <div style="display:flex;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:50%;background:#6b6b73"></span>Pendiente</div>
+    <div style="display:flex;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:50%;background:#5b9bff"></span>En curso</div>
+    <div style="display:flex;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:50%;background:#f5b545"></span>En pausa</div>
+    <div style="display:flex;align-items:center;gap:9px"><span style="width:9px;height:9px;border-radius:50%;background:#c6ff4f"></span>Completada</div>
+  </div>
+  <div style="height:1px;background:rgba(255,255,255,.08);margin:16px 0"></div>
+  <div style="display:flex;flex-direction:column;gap:9px;font-family:'JetBrains Mono',monospace;font-size:11px">
+    <div style="display:flex;align-items:center;gap:9px"><span style="width:18px;height:4px;border-radius:2px;background:#ff5d5d"></span><span style="color:#e7e7ea">ALTA</span></div>
+    <div style="display:flex;align-items:center;gap:9px"><span style="width:18px;height:4px;border-radius:2px;background:#f5b545"></span><span style="color:#e7e7ea">MEDIA</span></div>
+    <div style="display:flex;align-items:center;gap:9px"><span style="width:18px;height:4px;border-radius:2px;background:#4d4d54"></span><span style="color:#e7e7ea">BAJA</span></div>
+  </div>
+  <div style="height:1px;background:rgba(255,255,255,.08);margin:16px 0"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <span style="width:24px;height:24px;border-radius:7px;background:#c6ff4f"></span>
+    <span style="width:24px;height:24px;border-radius:7px;background:#0a0a0b;border:1px solid rgba(255,255,255,.12)"></span>
+    <span style="width:24px;height:24px;border-radius:7px;background:#161618;border:1px solid rgba(255,255,255,.08)"></span>
+    <span style="width:24px;height:24px;border-radius:7px;background:#f4f4f5"></span>
+    <span style="width:24px;height:24px;border-radius:7px;background:#5b9bff"></span>
+  </div>
+</div>
+
+<!-- ===== SECCIÓN: PANTALLA PRINCIPAL ===== -->
+<div style="position:absolute;left:80px;top:116px;font-family:'Geist',system-ui;font-weight:600;font-size:18px;color:#16161a">Pantalla principal · 3 versiones</div>
+
+<!-- ---------- VARIANTE A: Inicio / Hoy ---------- -->
+<div style="position:absolute;left:80px;top:176px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;left:2px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:rgba(20,20,22,.6)">A · Inicio / Hoy</div>
+  <div style="position:relative;width:390px;height:760px;background:#0a0a0b;border-radius:40px;overflow:hidden;border:1px solid rgba(255,255,255,.07);box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:'Geist',system-ui;color:#f4f4f5">
+    <!-- status bar -->
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 24px 4px;font-family:'JetBrains Mono',monospace;font-size:13px">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="display:flex;gap:1.6px;align-items:flex-end;height:11px"><div style="width:2.6px;height:5px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:7px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:9px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:11px;background:#f4f4f5;border-radius:1px"></div></div>
+        <div style="width:23px;height:11px;border:1px solid rgba(244,244,245,.45);border-radius:3px;padding:1.5px;display:flex"><div style="width:72%;background:#c6ff4f;border-radius:1px"></div></div>
+      </div>
+    </div>
+    <!-- content -->
+    <div style="padding:14px 20px 0">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-size:13px;color:#8b8b93">Buenas, Álex</div>
+          <div style="font-family:'Geist';font-weight:700;font-size:23px;letter-spacing:-0.02em;margin-top:2px">Hoy</div>
+        </div>
+        <div style="display:flex;gap:9px">
+          <div style="width:38px;height:38px;border-radius:11px;background:#161618;border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:#c9c9cf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg></div>
+          <div style="width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2a2a2e,#161618);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:#c6ff4f">A</div>
+        </div>
+      </div>
+
+      <!-- progreso hoy -->
+      <div style="margin-top:18px;background:linear-gradient(150deg,#15170e,#0f0f10);border:1px solid rgba(198,255,79,.18);border-radius:18px;padding:16px 17px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#a9c46a">Progreso del día</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#c6ff4f">5/8</div>
+        </div>
+        <div style="margin-top:12px;height:8px;border-radius:5px;background:#1f1f22;overflow:hidden;display:flex"><div style="width:62%;background:linear-gradient(90deg,#9fe23f,#c6ff4f);border-radius:5px"></div></div>
+        <div style="display:flex;gap:18px;margin-top:14px">
+          <div><span style="font-family:'Geist';font-weight:700;font-size:18px">2</span><span style="font-size:11px;color:#8b8b93;margin-left:5px">en curso</span></div>
+          <div><span style="font-family:'Geist';font-weight:700;font-size:18px">1</span><span style="font-size:11px;color:#8b8b93;margin-left:5px">en pausa</span></div>
+        </div>
+      </div>
+
+      <!-- en curso -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;margin-bottom:6px">
+        <div style="font-family:'Geist';font-weight:600;font-size:14px">En curso</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63">Ver todo</div>
+      </div>
+
+      <div style="display:flex;gap:11px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+        <span style="margin-top:4px;width:9px;height:9px;border-radius:50%;background:#5b9bff;flex-shrink:0;box-shadow:0 0 0 3px rgba(91,155,255,.16)"></span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:4px;border-radius:2px;background:#ff5d5d;flex-shrink:0"></div><span style="font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Maquetar landing</span></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">
+            <span style="display:flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:2px;background:#c6ff4f"></span>Rediseño web</span>
+            <span style="color:#ff8a6b">30 jun</span>
+            <span>☑ 2/3</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:11px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+        <span style="margin-top:4px;width:9px;height:9px;border-radius:50%;background:#5b9bff;flex-shrink:0;box-shadow:0 0 0 3px rgba(91,155,255,.16)"></span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:4px;border-radius:2px;background:#f5b545;flex-shrink:0"></div><span style="font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Configurar Nginx + SSL</span></div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">
+            <span style="display:flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:2px;background:#ff5d5d"></span>Infra VPS</span>
+            <span>1 jul</span>
+            <span>💬 1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- pendiente -->
+      <div style="font-family:'Geist';font-weight:600;font-size:14px;margin-top:18px;margin-bottom:6px">Pendiente</div>
+      <div style="display:flex;gap:11px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+        <span style="margin-top:4px;width:9px;height:9px;border-radius:50%;border:1.6px solid #5c5c63;flex-shrink:0"></span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:4px;border-radius:2px;background:#f5b545;flex-shrink:0"></div><span style="font-size:14px;font-weight:500">Revisar copy del hero</span></div>
+          <div style="margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93"><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:2px;background:#c6ff4f"></span>Rediseño web</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAB -->
+    <div style="position:absolute;right:20px;bottom:84px;width:54px;height:54px;border-radius:18px;background:#c6ff4f;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(198,255,79,.32)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="6" x2="12" y2="18"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+    </div>
+    <!-- tab bar -->
+    <div style="position:absolute;bottom:0;left:0;right:0;height:74px;background:rgba(12,12,14,.86);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:flex-start;justify-content:space-around;padding:11px 14px 0">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#c6ff4f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Inicio</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b6b73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h2.6l1.8 1.9H18.5a2 2 0 0 1 2 2v6.6a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Proyectos</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b6b73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5l1.6 1.6L8.6 5"/><path d="M4 17.5l1.6 1.6L8.6 16"/><line x1="11.5" y1="7" x2="20" y2="7"/><line x1="11.5" y1="18" x2="20" y2="18"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Tareas</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b6b73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="9" cy="8" r="2.4" fill="#0a0a0b"/><circle cx="15" cy="16" r="2.4" fill="#0a0a0b"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Ajustes</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- VARIANTE B: Proyectos (cards) ---------- -->
+<div style="position:absolute;left:550px;top:176px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;left:2px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:rgba(20,20,22,.6)">B · Proyectos (tarjetas)</div>
+  <div style="position:relative;width:390px;height:760px;background:#0a0a0b;border-radius:40px;overflow:hidden;border:1px solid rgba(255,255,255,.07);box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:'Geist',system-ui;color:#f4f4f5">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 24px 4px;font-family:'JetBrains Mono',monospace;font-size:13px">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="display:flex;gap:1.6px;align-items:flex-end;height:11px"><div style="width:2.6px;height:5px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:7px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:9px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:11px;background:#f4f4f5;border-radius:1px"></div></div>
+        <div style="width:23px;height:11px;border:1px solid rgba(244,244,245,.45);border-radius:3px;padding:1.5px;display:flex"><div style="width:72%;background:#c6ff4f;border-radius:1px"></div></div>
+      </div>
+    </div>
+    <div style="padding:14px 20px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-family:'Geist';font-weight:700;font-size:23px;letter-spacing:-0.02em">Proyectos</div>
+        <div style="display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93"><span style="padding:4px 9px;border-radius:8px;background:#161618;border:1px solid rgba(255,255,255,.06)">5 activos</span></div>
+      </div>
+      <!-- search -->
+      <div style="margin-top:14px;display:flex;align-items:center;gap:9px;background:#161618;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px 13px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b6b73" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg>
+        <span style="font-size:13px;color:#5c5c63">Buscar proyecto…</span>
+      </div>
+
+      <!-- project card 1 -->
+      <div style="margin-top:14px;background:#141416;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px 15px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="display:flex;align-items:center;gap:9px"><span style="width:11px;height:11px;border-radius:4px;background:#c6ff4f"></span><span style="font-weight:600;font-size:15px">Rediseño web</span></div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#c6ff4f">60%</span>
+        </div>
+        <div style="margin-top:11px;height:6px;border-radius:4px;background:#1f1f22;overflow:hidden"><div style="width:60%;height:100%;background:#c6ff4f"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">
+          <span>12/20 tareas</span>
+          <div style="display:flex;gap:7px"><span style="display:flex;align-items:center;gap:3px"><span style="width:6px;height:6px;border-radius:50%;background:#5b9bff"></span>3</span><span style="display:flex;align-items:center;gap:3px"><span style="width:6px;height:6px;border-radius:50%;background:#6b6b73"></span>5</span></div>
+        </div>
+      </div>
+
+      <!-- project card 2 -->
+      <div style="margin-top:11px;background:#141416;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px 15px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="display:flex;align-items:center;gap:9px"><span style="width:11px;height:11px;border-radius:4px;background:#5b9bff"></span><span style="font-weight:600;font-size:15px">App móvil</span></div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">47%</span>
+        </div>
+        <div style="margin-top:11px;height:6px;border-radius:4px;background:#1f1f22;overflow:hidden"><div style="width:47%;height:100%;background:#5b9bff"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">
+          <span>7/15 tareas</span>
+          <div style="display:flex;gap:7px"><span style="display:flex;align-items:center;gap:3px"><span style="width:6px;height:6px;border-radius:50%;background:#f5b545"></span>2</span><span style="display:flex;align-items:center;gap:3px"><span style="width:6px;height:6px;border-radius:50%;background:#6b6b73"></span>6</span></div>
+        </div>
+      </div>
+
+      <!-- project card 3 -->
+      <div style="margin-top:11px;background:#141416;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px 15px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="display:flex;align-items:center;gap:9px"><span style="width:11px;height:11px;border-radius:4px;background:#ff5d5d"></span><span style="font-weight:600;font-size:15px">Infra VPS</span></div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">83%</span>
+        </div>
+        <div style="margin-top:11px;height:6px;border-radius:4px;background:#1f1f22;overflow:hidden"><div style="width:83%;height:100%;background:#ff5d5d"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">
+          <span>5/6 tareas</span>
+          <div style="display:flex;gap:7px"><span style="display:flex;align-items:center;gap:3px"><span style="width:6px;height:6px;border-radius:50%;background:#5b9bff"></span>1</span></div>
+        </div>
+      </div>
+
+      <!-- project card 4 compact -->
+      <div style="margin-top:11px;background:#141416;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:14px 15px;display:flex;justify-content:space-between;align-items:center">
+        <div style="display:flex;align-items:center;gap:9px"><span style="width:11px;height:11px;border-radius:4px;background:#f5b545"></span><span style="font-weight:600;font-size:15px">Marketing Q3</span></div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">3/9</span>
+      </div>
+    </div>
+
+    <div style="position:absolute;right:20px;bottom:84px;width:54px;height:54px;border-radius:18px;background:#c6ff4f;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(198,255,79,.32)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="6" x2="12" y2="18"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:74px;background:rgba(12,12,14,.86);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:flex-start;justify-content:space-around;padding:11px 14px 0">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b6b73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Inicio</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#c6ff4f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h2.6l1.8 1.9H18.5a2 2 0 0 1 2 2v6.6a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Proyectos</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b6b73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5l1.6 1.6L8.6 5"/><path d="M4 17.5l1.6 1.6L8.6 16"/><line x1="11.5" y1="7" x2="20" y2="7"/><line x1="11.5" y1="18" x2="20" y2="18"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Tareas</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b6b73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="9" cy="8" r="2.4" fill="#0a0a0b"/><circle cx="15" cy="16" r="2.4" fill="#0a0a0b"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Ajustes</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- VARIANTE C: Proyectos densos (lista) ---------- -->
+<div style="position:absolute;left:1020px;top:176px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;left:2px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:rgba(20,20,22,.6)">C · Lista densa + filtros</div>
+  <div style="position:relative;width:390px;height:760px;background:#0a0a0b;border-radius:40px;overflow:hidden;border:1px solid rgba(255,255,255,.07);box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:'Geist',system-ui;color:#f4f4f5">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 24px 4px;font-family:'JetBrains Mono',monospace;font-size:13px">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="display:flex;gap:1.6px;align-items:flex-end;height:11px"><div style="width:2.6px;height:5px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:7px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:9px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:11px;background:#f4f4f5;border-radius:1px"></div></div>
+        <div style="width:23px;height:11px;border:1px solid rgba(244,244,245,.45);border-radius:3px;padding:1.5px;display:flex"><div style="width:72%;background:#c6ff4f;border-radius:1px"></div></div>
+      </div>
+    </div>
+    <div style="padding:14px 18px 0">
+      <div style="font-family:'Geist';font-weight:700;font-size:23px;letter-spacing:-0.02em">Proyectos</div>
+      <!-- segmented filter -->
+      <div style="margin-top:13px;display:flex;gap:0;background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:3px">
+        <div style="flex:1;text-align:center;padding:7px 0;border-radius:8px;background:#c6ff4f;color:#0a0a0b;font-size:12px;font-weight:600">Activos</div>
+        <div style="flex:1;text-align:center;padding:7px 0;font-size:12px;color:#8b8b93">Todos</div>
+        <div style="flex:1;text-align:center;padding:7px 0;font-size:12px;color:#8b8b93">Archivo</div>
+      </div>
+
+      <!-- dense rows -->
+      <div style="margin-top:14px">
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span style="width:10px;height:10px;border-radius:3px;background:#c6ff4f;flex-shrink:0"></span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:500;font-size:14px">Rediseño web</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#c6ff4f">60%</span></div>
+            <div style="margin-top:7px;height:4px;border-radius:3px;background:#1f1f22;overflow:hidden"><div style="width:60%;height:100%;background:#c6ff4f"></div></div>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63;flex-shrink:0">12/20</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span style="width:10px;height:10px;border-radius:3px;background:#5b9bff;flex-shrink:0"></span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:500;font-size:14px">App móvil</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">47%</span></div>
+            <div style="margin-top:7px;height:4px;border-radius:3px;background:#1f1f22;overflow:hidden"><div style="width:47%;height:100%;background:#5b9bff"></div></div>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63;flex-shrink:0">7/15</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span style="width:10px;height:10px;border-radius:3px;background:#ff5d5d;flex-shrink:0"></span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:500;font-size:14px">Infra VPS</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">83%</span></div>
+            <div style="margin-top:7px;height:4px;border-radius:3px;background:#1f1f22;overflow:hidden"><div style="width:83%;height:100%;background:#ff5d5d"></div></div>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63;flex-shrink:0">5/6</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span style="width:10px;height:10px;border-radius:3px;background:#f5b545;flex-shrink:0"></span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:500;font-size:14px">Marketing Q3</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">33%</span></div>
+            <div style="margin-top:7px;height:4px;border-radius:3px;background:#1f1f22;overflow:hidden"><div style="width:33%;height:100%;background:#f5b545"></div></div>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63;flex-shrink:0">3/9</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span style="width:10px;height:10px;border-radius:3px;background:#a78bfa;flex-shrink:0"></span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:500;font-size:14px">Documentación</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">0%</span></div>
+            <div style="margin-top:7px;height:4px;border-radius:3px;background:#1f1f22;overflow:hidden"><div style="width:3%;height:100%;background:#a78bfa"></div></div>
+          </div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63;flex-shrink:0">0/4</span>
+        </div>
+      </div>
+
+      <!-- mini stats -->
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <div style="flex:1;background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:13px;padding:12px 13px"><div style="font-family:'Geist';font-weight:700;font-size:20px">54</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#8b8b93;margin-top:2px">tareas totales</div></div>
+        <div style="flex:1;background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:13px;padding:12px 13px"><div style="font-family:'Geist';font-weight:700;font-size:20px;color:#c6ff4f">27</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#8b8b93;margin-top:2px">completadas</div></div>
+      </div>
+    </div>
+
+    <div style="position:absolute;right:20px;bottom:84px;width:54px;height:54px;border-radius:18px;background:#c6ff4f;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(198,255,79,.32)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="6" x2="12" y2="18"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:74px;background:rgba(12,12,14,.86);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:flex-start;justify-content:space-around;padding:11px 14px 0">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b6b73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Inicio</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#c6ff4f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h2.6l1.8 1.9H18.5a2 2 0 0 1 2 2v6.6a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Proyectos</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b6b73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5l1.6 1.6L8.6 5"/><path d="M4 17.5l1.6 1.6L8.6 16"/><line x1="11.5" y1="7" x2="20" y2="7"/><line x1="11.5" y1="18" x2="20" y2="18"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Tareas</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b6b73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="9" cy="8" r="2.4" fill="#0a0a0b"/><circle cx="15" cy="16" r="2.4" fill="#0a0a0b"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Ajustes</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SECCIÓN: FLUJO ===== -->
+<div style="position:absolute;left:80px;top:1010px;font-family:'Geist',system-ui;font-weight:600;font-size:18px;color:#16161a">Flujo · proyecto → tarea → tareas globales</div>
+
+<!-- ---------- D: Detalle de proyecto ---------- -->
+<div style="position:absolute;left:80px;top:1070px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;left:2px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:rgba(20,20,22,.6)">D · Detalle de proyecto</div>
+  <div style="position:relative;width:390px;height:760px;background:#0a0a0b;border-radius:40px;overflow:hidden;border:1px solid rgba(255,255,255,.07);box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:'Geist',system-ui;color:#f4f4f5">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 24px 4px;font-family:'JetBrains Mono',monospace;font-size:13px">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="display:flex;gap:1.6px;align-items:flex-end;height:11px"><div style="width:2.6px;height:5px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:7px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:9px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:11px;background:#f4f4f5;border-radius:1px"></div></div>
+        <div style="width:23px;height:11px;border:1px solid rgba(244,244,245,.45);border-radius:3px;padding:1.5px;display:flex"><div style="width:72%;background:#c6ff4f;border-radius:1px"></div></div>
+      </div>
+    </div>
+    <div style="padding:10px 18px 0">
+      <!-- header with back -->
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:34px;height:34px;border-radius:10px;background:#161618;border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:#c9c9cf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 6 9 12 14.5 18"/></svg></div>
+        <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:3px;background:#c6ff4f"></span><span style="font-family:'Geist';font-weight:700;font-size:18px;letter-spacing:-0.01em">Rediseño web</span></div></div>
+        <div style="color:#8b8b93;font-size:20px;letter-spacing:1px">···</div>
+      </div>
+
+      <!-- progress strip -->
+      <div style="margin-top:13px;display:flex;align-items:center;gap:12px">
+        <div style="flex:1;height:6px;border-radius:4px;background:#1f1f22;overflow:hidden"><div style="width:60%;height:100%;background:#c6ff4f"></div></div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">12/20</span>
+      </div>
+
+      <!-- filter chips -->
+      <div style="margin-top:14px;display:flex;gap:7px;overflow:hidden">
+        <span style="padding:6px 11px;border-radius:9px;background:#c6ff4f;color:#0a0a0b;font-size:12px;font-weight:600">Todas</span>
+        <span style="padding:6px 11px;border-radius:9px;background:#161618;border:1px solid rgba(255,255,255,.06);color:#8b8b93;font-size:12px">Pendiente</span>
+        <span style="padding:6px 11px;border-radius:9px;background:#161618;border:1px solid rgba(255,255,255,.06);color:#8b8b93;font-size:12px">En curso</span>
+        <span style="padding:6px 11px;border-radius:9px;background:#161618;border:1px solid rgba(255,255,255,.06);color:#8b8b93;font-size:12px">Pausa</span>
+      </div>
+
+      <!-- tasks -->
+      <div style="margin-top:6px">
+        <!-- task in progress -->
+        <div style="display:flex;gap:11px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span style="margin-top:3px;width:10px;height:10px;border-radius:50%;background:#5b9bff;flex-shrink:0;box-shadow:0 0 0 3px rgba(91,155,255,.16)"></span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:4px;border-radius:2px;background:#ff5d5d;flex-shrink:0"></div><span style="font-size:14px;font-weight:500">Maquetar landing</span></div>
+            <div style="display:flex;align-items:center;gap:9px;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93"><span style="color:#ff8a6b">30 jun</span><span>☑ 2/3</span><span>💬 2</span></div>
+            <div style="display:flex;gap:6px;margin-top:7px"><span style="padding:2px 8px;border-radius:6px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:10px;color:#a9a9b0">diseño</span><span style="padding:2px 8px;border-radius:6px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:10px;color:#a9a9b0">frontend</span></div>
+          </div>
+        </div>
+        <!-- pending -->
+        <div style="display:flex;gap:11px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span style="margin-top:3px;width:10px;height:10px;border-radius:50%;border:1.6px solid #5c5c63;flex-shrink:0"></span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:4px;border-radius:2px;background:#f5b545;flex-shrink:0"></div><span style="font-size:14px;font-weight:500">Revisar copy del hero</span></div>
+            <div style="display:flex;gap:6px;margin-top:7px"><span style="padding:2px 8px;border-radius:6px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:10px;color:#a9a9b0">copy</span></div>
+          </div>
+        </div>
+        <!-- paused -->
+        <div style="display:flex;gap:11px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span style="margin-top:3px;width:10px;height:10px;border-radius:3px;background:#f5b545;flex-shrink:0"></span>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:4px;border-radius:2px;background:#4d4d54;flex-shrink:0"></div><span style="font-size:14px;font-weight:500;color:#c9c9cf">Optimizar imágenes</span></div>
+            <div style="display:flex;align-items:center;gap:9px;margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93"><span style="color:#f5b545">en pausa</span><span>💬 1</span></div>
+          </div>
+        </div>
+        <!-- done -->
+        <div style="display:flex;gap:11px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05);opacity:.55">
+          <span style="margin-top:2px;width:18px;height:18px;border-radius:50%;background:#c6ff4f;flex-shrink:0;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg></span>
+          <div style="flex:1;min-width:0"><span style="font-size:14px;text-decoration:line-through;color:#8b8b93">Footer responsive</span></div>
+        </div>
+        <div style="display:flex;gap:11px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05);opacity:.55">
+          <span style="margin-top:2px;width:18px;height:18px;border-radius:50%;background:#c6ff4f;flex-shrink:0;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg></span>
+          <div style="flex:1;min-width:0"><span style="font-size:14px;text-decoration:line-through;color:#8b8b93">Configurar tipografías</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;right:20px;bottom:24px;height:48px;padding:0 18px;border-radius:15px;background:#c6ff4f;display:flex;align-items:center;gap:8px;box-shadow:0 10px 28px rgba(198,255,79,.32)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="6" x2="12" y2="18"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+      <span style="font-weight:600;font-size:13px;color:#0a0a0b">Nueva tarea</span>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- E: Detalle de tarea ---------- -->
+<div style="position:absolute;left:550px;top:1070px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;left:2px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:rgba(20,20,22,.6)">E · Detalle de tarea (subtareas + comentarios)</div>
+  <div style="position:relative;width:390px;height:760px;background:#0a0a0b;border-radius:40px;overflow:hidden;border:1px solid rgba(255,255,255,.07);box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:'Geist',system-ui;color:#f4f4f5">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 24px 4px;font-family:'JetBrains Mono',monospace;font-size:13px">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="display:flex;gap:1.6px;align-items:flex-end;height:11px"><div style="width:2.6px;height:5px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:7px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:9px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:11px;background:#f4f4f5;border-radius:1px"></div></div>
+        <div style="width:23px;height:11px;border:1px solid rgba(244,244,245,.45);border-radius:3px;padding:1.5px;display:flex"><div style="width:72%;background:#c6ff4f;border-radius:1px"></div></div>
+      </div>
+    </div>
+    <div style="padding:10px 18px 0;height:712px;overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="width:34px;height:34px;border-radius:10px;background:#161618;border:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:#c9c9cf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14.5 6 9 12 14.5 18"/></svg></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:2px;background:#c6ff4f"></span>Rediseño web</div>
+        <div style="color:#8b8b93;font-size:20px;letter-spacing:1px">···</div>
+      </div>
+
+      <div style="margin-top:14px;font-family:'Geist';font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-0.01em">Maquetar landing</div>
+
+      <!-- status segmented -->
+      <div style="margin-top:14px;display:flex;gap:5px;background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:3px">
+        <div style="flex:1;text-align:center;padding:7px 0;border-radius:8px;font-size:11px;color:#8b8b93">Pend.</div>
+        <div style="flex:1;text-align:center;padding:7px 0;border-radius:8px;background:#5b9bff;color:#0a0a0b;font-size:11px;font-weight:600">En curso</div>
+        <div style="flex:1;text-align:center;padding:7px 0;border-radius:8px;font-size:11px;color:#8b8b93">Pausa</div>
+        <div style="flex:1;text-align:center;padding:7px 0;border-radius:8px;font-size:11px;color:#8b8b93">Hecha</div>
+      </div>
+
+      <!-- meta grid -->
+      <div style="margin-top:13px;display:flex;gap:9px">
+        <div style="flex:1;background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px 12px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#8b8b93;text-transform:uppercase;letter-spacing:.06em">Prioridad</div>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:6px"><span style="width:16px;height:4px;border-radius:2px;background:#ff5d5d"></span><span style="font-size:13px;font-weight:500">Alta</span></div>
+        </div>
+        <div style="flex:1;background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px 12px">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#8b8b93;text-transform:uppercase;letter-spacing:.06em">Vence</div>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13px;font-weight:500;color:#ff8a6b">30 jun</div>
+        </div>
+      </div>
+
+      <!-- tags -->
+      <div style="display:flex;gap:7px;margin-top:11px">
+        <span style="padding:4px 10px;border-radius:8px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:11px;color:#a9a9b0">diseño</span>
+        <span style="padding:4px 10px;border-radius:8px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:11px;color:#a9a9b0">frontend</span>
+        <span style="padding:4px 10px;border-radius:8px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63">+ tag</span>
+      </div>
+
+      <!-- subtasks -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;margin-bottom:8px"><span style="font-family:'Geist';font-weight:600;font-size:13px">Subtareas</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#c6ff4f">2/3</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px"><span style="width:18px;height:18px;border-radius:6px;background:#c6ff4f;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg></span><span style="font-size:13px;color:#8b8b93;text-decoration:line-through">Estructura HTML</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px"><span style="width:18px;height:18px;border-radius:6px;background:#c6ff4f;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg></span><span style="font-size:13px;color:#8b8b93;text-decoration:line-through">Estilos sección hero</span></div>
+      <div style="display:flex;align-items:center;gap:10px"><span style="width:18px;height:18px;border-radius:6px;border:1.6px solid #3a3a40"></span><span style="font-size:13px">Animaciones de scroll</span></div>
+
+      <!-- comments -->
+      <div style="margin-top:16px;font-family:'Geist';font-weight:600;font-size:13px;margin-bottom:9px">Comentarios</div>
+      <div style="display:flex;gap:9px;margin-bottom:11px">
+        <div style="width:26px;height:26px;border-radius:8px;background:#2a2a2e;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:#c6ff4f">A</div>
+        <div style="flex:1;background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:12px;border-top-left-radius:3px;padding:9px 11px">
+          <div style="display:flex;justify-content:space-between"><span style="font-size:12px;font-weight:600">Álex</span><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#5c5c63">ayer</span></div>
+          <div style="font-size:12.5px;color:#c9c9cf;margin-top:3px;line-height:1.4">Falta el breakpoint de tablet, lo reviso mañana.</div>
+        </div>
+      </div>
+    </div>
+    <!-- comment input -->
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:12px 16px 20px;background:linear-gradient(0deg,#0a0a0b 70%,transparent);display:flex;align-items:center;gap:9px">
+      <div style="flex:1;background:#161618;border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:11px 14px;font-size:13px;color:#5c5c63">Añadir comentario…</div>
+      <div style="width:44px;height:44px;border-radius:13px;background:#c6ff4f;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- F: Tareas globales + búsqueda ---------- -->
+<div style="position:absolute;left:1020px;top:1070px;width:390px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;left:2px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:rgba(20,20,22,.6)">F · Tareas globales + búsqueda</div>
+  <div style="position:relative;width:390px;height:760px;background:#0a0a0b;border-radius:40px;overflow:hidden;border:1px solid rgba(255,255,255,.07);box-shadow:0 24px 70px rgba(0,0,0,.28);font-family:'Geist',system-ui;color:#f4f4f5">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:15px 24px 4px;font-family:'JetBrains Mono',monospace;font-size:13px">
+      <span>9:41</span>
+      <div style="display:flex;gap:6px;align-items:center">
+        <div style="display:flex;gap:1.6px;align-items:flex-end;height:11px"><div style="width:2.6px;height:5px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:7px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:9px;background:#f4f4f5;border-radius:1px"></div><div style="width:2.6px;height:11px;background:#f4f4f5;border-radius:1px"></div></div>
+        <div style="width:23px;height:11px;border:1px solid rgba(244,244,245,.45);border-radius:3px;padding:1.5px;display:flex"><div style="width:72%;background:#c6ff4f;border-radius:1px"></div></div>
+      </div>
+    </div>
+    <div style="padding:14px 18px 0">
+      <div style="font-family:'Geist';font-weight:700;font-size:23px;letter-spacing:-0.02em">Tareas</div>
+      <!-- search active -->
+      <div style="margin-top:13px;display:flex;align-items:center;gap:9px;background:#161618;border:1px solid rgba(198,255,79,.3);border-radius:12px;padding:10px 13px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6ff4f" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg>
+        <span style="font-size:13px;color:#f4f4f5">deploy</span>
+        <div style="flex:1"></div>
+        <span style="width:16px;height:16px;border-radius:50%;background:#2a2a2e;display:flex;align-items:center;justify-content:center;color:#8b8b93;font-size:11px">×</span>
+      </div>
+      <!-- filter chips -->
+      <div style="margin-top:12px;display:flex;gap:7px;overflow:hidden">
+        <span style="padding:6px 11px;border-radius:9px;background:#161618;border:1px solid rgba(255,255,255,.06);color:#8b8b93;font-size:12px">Todos</span>
+        <span style="padding:6px 11px;border-radius:9px;background:#c6ff4f;color:#0a0a0b;font-size:12px;font-weight:600">Alta</span>
+        <span style="padding:6px 11px;border-radius:9px;background:#161618;border:1px solid rgba(255,255,255,.06);color:#8b8b93;font-size:12px">Esta semana</span>
+      </div>
+
+      <!-- grouped HOY -->
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#5c5c63;text-transform:uppercase;margin-top:18px;margin-bottom:4px">Hoy</div>
+      <div style="display:flex;gap:11px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+        <span style="margin-top:3px;width:10px;height:10px;border-radius:50%;background:#5b9bff;flex-shrink:0;box-shadow:0 0 0 3px rgba(91,155,255,.16)"></span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:4px;border-radius:2px;background:#ff5d5d;flex-shrink:0"></div><span style="font-size:14px;font-weight:500">Deploy a staging</span></div>
+          <div style="margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93"><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:2px;background:#ff5d5d"></span>Infra VPS</span></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:11px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+        <span style="margin-top:3px;width:10px;height:10px;border-radius:50%;border:1.6px solid #5c5c63;flex-shrink:0"></span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:4px;border-radius:2px;background:#ff5d5d;flex-shrink:0"></div><span style="font-size:14px;font-weight:500">Deploy landing a producción</span></div>
+          <div style="margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93"><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:2px;background:#c6ff4f"></span>Rediseño web</span></div>
+        </div>
+      </div>
+
+      <!-- grouped ESTA SEMANA -->
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#5c5c63;text-transform:uppercase;margin-top:16px;margin-bottom:4px">Esta semana</div>
+      <div style="display:flex;gap:11px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+        <span style="margin-top:3px;width:10px;height:10px;border-radius:3px;background:#f5b545;flex-shrink:0"></span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:4px;border-radius:2px;background:#ff5d5d;flex-shrink:0"></div><span style="font-size:14px;font-weight:500;color:#c9c9cf">Pipeline de deploy CI</span></div>
+          <div style="display:flex;align-items:center;gap:9px;margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93"><span style="color:#f5b545">en pausa</span><span>3 jul</span></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:11px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+        <span style="margin-top:3px;width:10px;height:10px;border-radius:50%;border:1.6px solid #5c5c63;flex-shrink:0"></span>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:4px;border-radius:2px;background:#f5b545;flex-shrink:0"></div><span style="font-size:14px;font-weight:500">Documentar deploy</span></div>
+          <div style="margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93"><span style="display:inline-flex;align-items:center;gap:4px"><span style="width:7px;height:7px;border-radius:2px;background:#a78bfa"></span>Documentación</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;right:20px;bottom:84px;width:54px;height:54px;border-radius:18px;background:#c6ff4f;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(198,255,79,.32)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="6" x2="12" y2="18"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+    </div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:74px;background:rgba(12,12,14,.86);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.07);display:flex;align-items:flex-start;justify-content:space-around;padding:11px 14px 0">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b6b73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Inicio</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b6b73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h2.6l1.8 1.9H18.5a2 2 0 0 1 2 2v6.6a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Proyectos</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#c6ff4f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5l1.6 1.6L8.6 5"/><path d="M4 17.5l1.6 1.6L8.6 16"/><line x1="11.5" y1="7" x2="20" y2="7"/><line x1="11.5" y1="18" x2="20" y2="18"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Tareas</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#6b6b73"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="9" cy="8" r="2.4" fill="#0a0a0b"/><circle cx="15" cy="16" r="2.4" fill="#0a0a0b"/></svg><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px">Ajustes</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== SECCIÓN: ESCRITORIO ===== -->
+<div style="position:absolute;left:80px;top:1924px;font-family:'Geist',system-ui;font-weight:600;font-size:18px;color:#16161a">Escritorio · misma identidad, más densidad</div>
+
+<!-- ---------- G: App de escritorio · 3 paneles ---------- -->
+<div style="position:absolute;left:80px;top:1984px;width:1320px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;left:2px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:rgba(20,20,22,.6)">G · App de escritorio (barra lateral · lista · detalle)</div>
+  <div style="position:relative;width:1320px;height:812px;background:#0a0a0b;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 80px rgba(0,0,0,.32);font-family:'Geist',system-ui;color:#f4f4f5">
+    <!-- window chrome -->
+    <div style="height:38px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#0c0c0e;border-bottom:1px solid rgba(255,255,255,.06)">
+      <span style="width:11px;height:11px;border-radius:50%;background:#ff5d5d"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#f5b545"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#c6ff4f"></span>
+      <div style="flex:1"></div>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63">plano · rediseño web</span>
+      <div style="flex:1"></div>
+    </div>
+
+    <div style="display:flex;height:774px">
+      <!-- SIDEBAR -->
+      <div style="width:252px;background:#0c0c0e;border-right:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;padding:18px 14px">
+        <div style="display:flex;align-items:center;gap:9px;padding:0 6px;margin-bottom:16px">
+          <span style="width:13px;height:13px;border-radius:5px;background:#c6ff4f"></span>
+          <span style="font-family:'Geist';font-weight:700;font-size:16px;letter-spacing:-0.01em">plano</span>
+        </div>
+        <!-- search -->
+        <div style="display:flex;align-items:center;gap:8px;background:#161618;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:8px 11px;margin-bottom:16px">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6b6b73" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg>
+          <span style="font-size:12.5px;color:#5c5c63">Buscar…</span>
+          <div style="flex:1"></div>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4d4d54;border:1px solid rgba(255,255,255,.1);border-radius:5px;padding:1px 5px">⌘K</span>
+        </div>
+        <!-- nav -->
+        <div style="display:flex;flex-direction:column;gap:2px">
+          <div style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;color:#8b8b93;font-size:13.5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Inicio</div>
+          <div style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;background:rgba(198,255,79,.1);color:#c6ff4f;font-size:13.5px;font-weight:500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5a2 2 0 0 1 2-2h2.6l1.8 1.9H18.5a2 2 0 0 1 2 2v6.6a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>Proyectos</div>
+          <div style="display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:9px;color:#8b8b93;font-size:13.5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5l1.6 1.6L8.6 5"/><path d="M4 17.5l1.6 1.6L8.6 16"/><line x1="11.5" y1="7" x2="20" y2="7"/><line x1="11.5" y1="18" x2="20" y2="18"/></svg>Tareas</div>
+        </div>
+        <!-- projects list -->
+        <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:#5c5c63;text-transform:uppercase;margin:18px 10px 8px">Proyectos</div>
+        <div style="display:flex;flex-direction:column;gap:1px">
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:#161618;font-size:13px"><span style="width:9px;height:9px;border-radius:3px;background:#c6ff4f"></span><span style="flex:1">Rediseño web</span><span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#5c5c63">20</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:#c9c9cf;font-size:13px"><span style="width:9px;height:9px;border-radius:3px;background:#5b9bff"></span><span style="flex:1">App móvil</span><span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#5c5c63">15</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:#c9c9cf;font-size:13px"><span style="width:9px;height:9px;border-radius:3px;background:#ff5d5d"></span><span style="flex:1">Infra VPS</span><span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#5c5c63">6</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:#c9c9cf;font-size:13px"><span style="width:9px;height:9px;border-radius:3px;background:#f5b545"></span><span style="flex:1">Marketing Q3</span><span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#5c5c63">9</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:#c9c9cf;font-size:13px"><span style="width:9px;height:9px;border-radius:3px;background:#a78bfa"></span><span style="flex:1">Documentación</span><span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#5c5c63">4</span></div>
+          <div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;color:#5c5c63;font-size:13px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="6" x2="12" y2="18"/><line x1="6" y1="12" x2="18" y2="12"/></svg><span>Nuevo proyecto</span></div>
+        </div>
+        <div style="flex:1"></div>
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 6px;border-top:1px solid rgba(255,255,255,.06)">
+          <span style="width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#2a2a2e,#161618);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:#c6ff4f">A</span>
+          <div style="line-height:1.2"><div style="font-size:12.5px;font-weight:500">Álex</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#5c5c63">VPS · self-host</div></div>
+        </div>
+      </div>
+
+      <!-- CENTER: lista -->
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+        <!-- header -->
+        <div style="padding:20px 26px 0">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:11px"><span style="width:12px;height:12px;border-radius:4px;background:#c6ff4f"></span><span style="font-family:'Geist';font-weight:700;font-size:22px;letter-spacing:-0.01em">Rediseño web</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93;background:#161618;border:1px solid rgba(255,255,255,.06);padding:3px 8px;border-radius:7px">12/20</span></div>
+            <div style="display:flex;gap:8px">
+              <div style="display:flex;background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:9px;padding:3px">
+                <span style="padding:5px 10px;border-radius:7px;background:#c6ff4f;color:#0a0a0b;font-size:11.5px;font-weight:600">Lista</span>
+                <span style="padding:5px 10px;border-radius:7px;color:#8b8b93;font-size:11.5px">Tablero</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:7px;padding:0 13px;height:32px;border-radius:9px;background:#c6ff4f;color:#0a0a0b;font-weight:600;font-size:12.5px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="6" x2="12" y2="18"/><line x1="6" y1="12" x2="18" y2="12"/></svg>Nueva tarea</div>
+            </div>
+          </div>
+          <!-- progress + filters -->
+          <div style="display:flex;align-items:center;gap:14px;margin-top:16px">
+            <div style="flex:1;height:6px;border-radius:4px;background:#1f1f22;overflow:hidden"><div style="width:60%;height:100%;background:#c6ff4f"></div></div>
+            <div style="display:flex;gap:7px">
+              <span style="padding:5px 11px;border-radius:8px;background:#c6ff4f;color:#0a0a0b;font-size:12px;font-weight:600">Todas</span>
+              <span style="padding:5px 11px;border-radius:8px;background:#161618;border:1px solid rgba(255,255,255,.06);color:#8b8b93;font-size:12px">Pendiente</span>
+              <span style="padding:5px 11px;border-radius:8px;background:#161618;border:1px solid rgba(255,255,255,.06);color:#8b8b93;font-size:12px">En curso</span>
+              <span style="padding:5px 11px;border-radius:8px;background:#161618;border:1px solid rgba(255,255,255,.06);color:#8b8b93;font-size:12px">En pausa</span>
+            </div>
+          </div>
+        </div>
+        <!-- table header -->
+        <div style="display:grid;grid-template-columns:1fr 110px 90px 80px 60px;gap:14px;padding:16px 26px 9px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#5c5c63;border-bottom:1px solid rgba(255,255,255,.06)">
+          <span>Tarea</span><span>Estado</span><span>Prioridad</span><span>Vence</span><span style="text-align:right">Subt.</span>
+        </div>
+        <!-- rows -->
+        <div style="padding:0 26px;overflow:hidden">
+          <div style="display:grid;grid-template-columns:1fr 110px 90px 80px 60px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+            <div style="display:flex;align-items:center;gap:11px;min-width:0"><span style="width:9px;height:9px;border-radius:50%;background:#5b9bff;flex-shrink:0;box-shadow:0 0 0 3px rgba(91,155,255,.16)"></span><span style="font-size:13.5px;font-weight:500">Maquetar landing</span><span style="padding:2px 7px;border-radius:6px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:10px;color:#a9a9b0">diseño</span></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5b9bff">En curso</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:4px;border-radius:2px;background:#ff5d5d"></span><span style="font-size:12px;color:#c9c9cf">Alta</span></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#ff8a6b">30 jun</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93;text-align:right">2/3</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 110px 90px 80px 60px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+            <div style="display:flex;align-items:center;gap:11px;min-width:0"><span style="width:9px;height:9px;border-radius:50%;border:1.6px solid #5c5c63;flex-shrink:0"></span><span style="font-size:13.5px;font-weight:500">Revisar copy del hero</span><span style="padding:2px 7px;border-radius:6px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:10px;color:#a9a9b0">copy</span></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">Pendiente</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:4px;border-radius:2px;background:#f5b545"></span><span style="font-size:12px;color:#c9c9cf">Media</span></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8b8b93">2 jul</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63;text-align:right">—</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 110px 90px 80px 60px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+            <div style="display:flex;align-items:center;gap:11px;min-width:0"><span style="width:9px;height:9px;border-radius:3px;background:#f5b545;flex-shrink:0"></span><span style="font-size:13.5px;font-weight:500;color:#c9c9cf">Optimizar imágenes</span></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#f5b545">En pausa</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:4px;border-radius:2px;background:#4d4d54"></span><span style="font-size:12px;color:#c9c9cf">Baja</span></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8b8b93">—</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93;text-align:right">0/2</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 110px 90px 80px 60px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+            <div style="display:flex;align-items:center;gap:11px;min-width:0"><span style="width:9px;height:9px;border-radius:50%;border:1.6px solid #5c5c63;flex-shrink:0"></span><span style="font-size:13.5px;font-weight:500">Deploy a producción</span><span style="padding:2px 7px;border-radius:6px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:10px;color:#a9a9b0">devops</span></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">Pendiente</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:4px;border-radius:2px;background:#ff5d5d"></span><span style="font-size:12px;color:#c9c9cf">Alta</span></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#ff8a6b">29 jun</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63;text-align:right">—</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 110px 90px 80px 60px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05);opacity:.5">
+            <div style="display:flex;align-items:center;gap:11px;min-width:0"><span style="width:18px;height:18px;border-radius:50%;background:#c6ff4f;flex-shrink:0;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg></span><span style="font-size:13.5px;text-decoration:line-through;color:#8b8b93">Footer responsive</span></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#c6ff4f">Hecha</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:4px;border-radius:2px;background:#f5b545"></span><span style="font-size:12px;color:#8b8b93">Media</span></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#5c5c63">27 jun</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63;text-align:right">3/3</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 110px 90px 80px 60px;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.05);opacity:.5">
+            <div style="display:flex;align-items:center;gap:11px;min-width:0"><span style="width:18px;height:18px;border-radius:50%;background:#c6ff4f;flex-shrink:0;display:flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg></span><span style="font-size:13.5px;text-decoration:line-through;color:#8b8b93">Configurar tipografías</span></div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#c6ff4f">Hecha</span>
+            <span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:4px;border-radius:2px;background:#4d4d54"></span><span style="font-size:12px;color:#8b8b93">Baja</span></span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#5c5c63">25 jun</span>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63;text-align:right">1/1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: detalle -->
+      <div style="width:362px;border-left:1px solid rgba(255,255,255,.06);background:#0c0c0e;display:flex;flex-direction:column;padding:20px 20px 0">
+        <div style="display:flex;align-items:center;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93">
+          <span style="display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:2px;background:#c6ff4f"></span>Rediseño web</span>
+          <span style="color:#5c5c63;font-size:18px;letter-spacing:1px">···</span>
+        </div>
+        <div style="font-family:'Geist';font-weight:700;font-size:19px;line-height:1.25;letter-spacing:-0.01em;margin-top:12px">Maquetar landing</div>
+        <!-- status -->
+        <div style="margin-top:14px;display:flex;gap:4px;background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:3px">
+          <div style="flex:1;text-align:center;padding:6px 0;border-radius:7px;font-size:10.5px;color:#8b8b93">Pend.</div>
+          <div style="flex:1;text-align:center;padding:6px 0;border-radius:7px;background:#5b9bff;color:#0a0a0b;font-size:10.5px;font-weight:600">En curso</div>
+          <div style="flex:1;text-align:center;padding:6px 0;border-radius:7px;font-size:10.5px;color:#8b8b93">Pausa</div>
+          <div style="flex:1;text-align:center;padding:6px 0;border-radius:7px;font-size:10.5px;color:#8b8b93">Hecha</div>
+        </div>
+        <!-- meta -->
+        <div style="display:flex;gap:9px;margin-top:13px">
+          <div style="flex:1;background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:9px 11px"><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#8b8b93;text-transform:uppercase;letter-spacing:.06em">Prioridad</div><div style="display:flex;align-items:center;gap:6px;margin-top:5px"><span style="width:15px;height:4px;border-radius:2px;background:#ff5d5d"></span><span style="font-size:12.5px;font-weight:500">Alta</span></div></div>
+          <div style="flex:1;background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:9px 11px"><div style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#8b8b93;text-transform:uppercase;letter-spacing:.06em">Vence</div><div style="font-size:12.5px;font-weight:500;color:#ff8a6b;margin-top:5px">30 jun</div></div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:11px"><span style="padding:3px 9px;border-radius:7px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#a9a9b0">diseño</span><span style="padding:3px 9px;border-radius:7px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#a9a9b0">frontend</span></div>
+        <!-- subtasks -->
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px;margin-bottom:9px"><span style="font-family:'Geist';font-weight:600;font-size:12.5px">Subtareas</span><span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#c6ff4f">2/3</span></div>
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px"><span style="width:17px;height:17px;border-radius:5px;background:#c6ff4f;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg></span><span style="font-size:12.5px;color:#8b8b93;text-decoration:line-through">Estructura HTML</span></div>
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px"><span style="width:17px;height:17px;border-radius:5px;background:#c6ff4f;display:flex;align-items:center;justify-content:center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg></span><span style="font-size:12.5px;color:#8b8b93;text-decoration:line-through">Estilos hero</span></div>
+        <div style="display:flex;align-items:center;gap:9px"><span style="width:17px;height:17px;border-radius:5px;border:1.6px solid #3a3a40"></span><span style="font-size:12.5px">Animaciones de scroll</span></div>
+        <!-- comments -->
+        <div style="font-family:'Geist';font-weight:600;font-size:12.5px;margin-top:18px;margin-bottom:9px">Comentarios</div>
+        <div style="display:flex;gap:8px">
+          <span style="width:24px;height:24px;border-radius:7px;background:#2a2a2e;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:#c6ff4f">A</span>
+          <div style="flex:1;background:#141416;border:1px solid rgba(255,255,255,.06);border-radius:11px;border-top-left-radius:3px;padding:8px 10px"><div style="display:flex;justify-content:space-between"><span style="font-size:11.5px;font-weight:600">Álex</span><span style="font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#5c5c63">ayer</span></div><div style="font-size:12px;color:#c9c9cf;margin-top:3px;line-height:1.4">Falta el breakpoint de tablet.</div></div>
+        </div>
+        <div style="flex:1"></div>
+        <div style="display:flex;align-items:center;gap:8px;padding:14px 0 18px">
+          <div style="flex:1;background:#161618;border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:9px 12px;font-size:12.5px;color:#5c5c63">Añadir comentario…</div>
+          <div style="width:38px;height:38px;border-radius:11px;background:#c6ff4f;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- H: Tablero Kanban ---------- -->
+<div style="position:absolute;left:80px;top:2900px;width:1320px">
+  <div data-drags-parent="1" style="position:absolute;top:-24px;left:2px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:rgba(20,20,22,.6)">H · Tablero Kanban por estado</div>
+  <div style="position:relative;width:1320px;height:660px;background:#0a0a0b;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 80px rgba(0,0,0,.32);font-family:'Geist',system-ui;color:#f4f4f5">
+    <div style="height:38px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#0c0c0e;border-bottom:1px solid rgba(255,255,255,.06)">
+      <span style="width:11px;height:11px;border-radius:50%;background:#ff5d5d"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#f5b545"></span>
+      <span style="width:11px;height:11px;border-radius:50%;background:#c6ff4f"></span>
+    </div>
+    <!-- toolbar -->
+    <div style="padding:18px 26px 0;display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;align-items:center;gap:11px"><span style="width:12px;height:12px;border-radius:4px;background:#c6ff4f"></span><span style="font-family:'Geist';font-weight:700;font-size:21px;letter-spacing:-0.01em">Rediseño web</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#8b8b93;background:#161618;border:1px solid rgba(255,255,255,.06);padding:3px 8px;border-radius:7px">Tablero</span></div>
+      <div style="display:flex;align-items:center;gap:8px;background:#161618;border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:7px 12px;width:240px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6b6b73" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg><span style="font-size:12.5px;color:#5c5c63">Buscar tareas…</span></div>
+    </div>
+    <!-- columns -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:18px 26px 0">
+      <!-- col Pendiente -->
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px"><span style="width:9px;height:9px;border-radius:50%;border:1.6px solid #6b6b73"></span><span style="font-weight:600;font-size:13px">Pendiente</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63">3</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="background:#141416;border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:12px"><div style="display:flex;gap:6px;margin-bottom:8px"><span style="width:14px;height:4px;border-radius:2px;background:#ff5d5d"></span></div><div style="font-size:13px;font-weight:500;line-height:1.3">Deploy a producción</div><div style="display:flex;align-items:center;gap:9px;margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#8b8b93"><span style="color:#ff8a6b">29 jun</span><span>💬 1</span></div></div>
+          <div style="background:#141416;border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:12px"><div style="display:flex;gap:6px;margin-bottom:8px"><span style="width:14px;height:4px;border-radius:2px;background:#f5b545"></span><span style="padding:1px 7px;border-radius:6px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#a9a9b0">copy</span></div><div style="font-size:13px;font-weight:500;line-height:1.3">Revisar copy del hero</div><div style="margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#8b8b93">2 jul</div></div>
+        </div>
+      </div>
+      <!-- col En curso -->
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px"><span style="width:9px;height:9px;border-radius:50%;background:#5b9bff;box-shadow:0 0 0 3px rgba(91,155,255,.16)"></span><span style="font-weight:600;font-size:13px">En curso</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63">1</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="background:#141416;border:1px solid rgba(91,155,255,.25);border-radius:13px;padding:12px"><div style="display:flex;gap:6px;margin-bottom:8px"><span style="width:14px;height:4px;border-radius:2px;background:#ff5d5d"></span><span style="padding:1px 7px;border-radius:6px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#a9a9b0">diseño</span><span style="padding:1px 7px;border-radius:6px;background:#1c1c1f;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#a9a9b0">frontend</span></div><div style="font-size:13px;font-weight:500;line-height:1.3">Maquetar landing</div><div style="margin-top:10px;height:4px;border-radius:3px;background:#1f1f22;overflow:hidden"><div style="width:66%;height:100%;background:#5b9bff"></div></div><div style="display:flex;align-items:center;gap:9px;margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#8b8b93"><span style="color:#ff8a6b">30 jun</span><span>☑ 2/3</span><span>💬 2</span></div></div>
+        </div>
+      </div>
+      <!-- col En pausa -->
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px"><span style="width:9px;height:9px;border-radius:3px;background:#f5b545"></span><span style="font-weight:600;font-size:13px">En pausa</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63">1</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="background:#141416;border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:12px;opacity:.82"><div style="display:flex;gap:6px;margin-bottom:8px"><span style="width:14px;height:4px;border-radius:2px;background:#4d4d54"></span></div><div style="font-size:13px;font-weight:500;line-height:1.3;color:#c9c9cf">Optimizar imágenes</div><div style="display:flex;align-items:center;gap:9px;margin-top:9px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#8b8b93"><span style="color:#f5b545">en pausa</span><span>☑ 0/2</span></div></div>
+        </div>
+      </div>
+      <!-- col Completada -->
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:11px"><span style="width:9px;height:9px;border-radius:50%;background:#c6ff4f"></span><span style="font-weight:600;font-size:13px">Completada</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5c5c63">2</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="background:#121310;border:1px solid rgba(255,255,255,.05);border-radius:13px;padding:12px;opacity:.6"><div style="display:flex;align-items:center;gap:7px"><span style="width:16px;height:16px;border-radius:50%;background:#c6ff4f;display:flex;align-items:center;justify-content:center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg></span><div style="font-size:13px;text-decoration:line-through;color:#8b8b93">Footer responsive</div></div></div>
+          <div style="background:#121310;border:1px solid rgba(255,255,255,.05);border-radius:13px;padding:12px;opacity:.6"><div style="display:flex;align-items:center;gap:7px"><span style="width:16px;height:16px;border-radius:50%;background:#c6ff4f;display:flex;align-items:center;justify-content:center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#0a0a0b" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17 19 7"/></svg></span><div style="font-size:13px;text-decoration:line-through;color:#8b8b93">Configurar tipografías</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

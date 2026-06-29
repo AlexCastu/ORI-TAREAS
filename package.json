@@ -1,0 +1,24 @@
+{
+  "name": "ori-tareas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=24.14.0",
+    "pnpm": ">=11.7.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ori-tareas/shared build && pnpm --parallel --filter @ori-tareas/api --filter @ori-tareas/web dev",
+    "build": "pnpm --filter @ori-tareas/shared build && pnpm --filter @ori-tareas/api build && pnpm --filter @ori-tareas/web build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm --filter @ori-tareas/shared typecheck && pnpm --filter @ori-tareas/shared build && pnpm --filter @ori-tareas/api typecheck && pnpm --filter @ori-tareas/web typecheck",
+    "db:generate": "pnpm --filter @ori-tareas/api db:generate",
+    "db:migrate": "pnpm --filter @ori-tareas/api db:migrate"
+  },
+  "devDependencies": {
+    "tsx": "4.22.4",
+    "typescript": "6.0.3",
+    "vitest": "4.1.9"
+  }
+}
